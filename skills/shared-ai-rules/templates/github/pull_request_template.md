@@ -17,6 +17,7 @@
 - [ ] No secrets or private details
 - [ ] Old line rewritten, not left in place
 - [ ] `CHANGELOG.md` has one new line
+- [ ] A new "approved to send without a draft" line names what, where, limits, who approved and when
 - [ ] Pasted copies (web chat apps) need re-pasting: yes / no
 
 Review result: ready to approve / ready after fixes / needs the approver's decision

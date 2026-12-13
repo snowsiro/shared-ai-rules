@@ -42,10 +42,13 @@ those steps; you tell them exactly where to click.
 Ask at most six questions in one message, each with a recommended answer:
 1. Which assistants do you use, and where does each run? (terminal coding tool, web chat project,
    chat-room bot, scheduled agent…)
-2. Who may approve a rule change? (usually only the person)
-3. Which assistant, if any, should review changes before you approve them? (one is enough)
+2. Who may approve a rule change? A name: the person alone, or a small named group. (Every file uses
+   this name; nothing is assumed.)
+3. Who reviews a change before approval: an assistant, a person, or nobody? (One is enough. An
+   assistant is quick and always available; a person catches more.)
 4. Is there a service whose operating rules belong here, and does it have end users who need their
-   own rules? (decides which branches to create)
+   own rules? If its users keep instructions for their own assistants, see `references/user-rules.md`.
+   (Decides which branches to create.)
 5. Where should the backup go? (another git host, a cloud drive, a folder on your computer)
 6. Should the rules be private (recommended) or public? Private sources can't be read by web chat apps
    directly; see `references/doors.md`.
@@ -61,7 +64,7 @@ Copy `templates/` into a new repository (or a folder the person chooses) and fil
 
 | File | Holds |
 |---|---|
-| `RULES.md` | Entry point: what this is, who approves, reading order, one line per rule file |
+| `RULES.md` | Entry point: what this is, who approves, reading order, one line per rule file. The person may name it `AGENTS.md` instead, so tools that read that file on their own pick it up when the source is open; use one name, not both |
 | `rules/00-everyone.md` | Rules every assistant follows (from step 1, deduplicated, each with its reason) |
 | `rules/10-<service>-operations.md` | Rules for running one service (only if step 1 named one) |
 | `rules/20-<service>-users.md` | Rules for helping that service's end users (only if it has users) |
@@ -70,6 +73,9 @@ Copy `templates/` into a new repository (or a folder the person chooses) and fil
 | `.github/pull_request_template.md` | The change request form (`templates/github/`) |
 | `.github/workflows/check-rules.yml` + `scripts/check-rules.mjs` | Checks every change for secrets, personal data, missing reasons and broken links |
 | `.github/workflows/backup.yml` | The backup (see step 5) |
+
+If the service's end users keep their own rules, set that up from `references/user-rules.md`: their
+rules are theirs and never go into this source.
 
 Put contradictions from step 1 into `RULES.md` under "Not decided yet" and ask the person to decide
 them. Keep `rules/00-everyone.md` short: under about 40 rules. Long files get skimmed.
@@ -94,7 +100,7 @@ The path is the same whoever starts it:
 1. **Propose.** The assistant that received the instruction writes the change as a pull request using
    the template: the new or changed line, its reason, who asked, which file. An assistant without git
    access posts the proposed line to the person instead, in the template's words.
-2. **Check.** `check-rules` runs automatically. The reviewer assistant goes through
+2. **Check.** `check-rules` runs automatically. The reviewer from step 1 (an assistant or a person) goes through
    `references/review.md`: conflicts, duplicates, one-assistant rules placed in the shared file,
    secrets or personal data, rules without reasons, vague wording.
 3. **Approve.** Only the approver from step 1 merges. An approval relayed by another assistant is not

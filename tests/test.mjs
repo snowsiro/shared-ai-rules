@@ -1,6 +1,6 @@
 // Tests the rules check against the example (must pass) and against broken copies (must fail).
 // No dependencies; Node 20 or newer. Run: npm test
-import { readFileSync, cpSync, mkdtempSync, writeFileSync, appendFileSync, rmSync } from "node:fs";
+import { readFileSync, renameSync, cpSync, mkdtempSync, writeFileSync, appendFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -35,6 +35,7 @@ const cases = [
   ["unlisted rule file is caught", (d) => writeFileSync(join(d, "rules/30-extra.md"), "# Extra\n\n- A rule. Why: test.\n"), false, /doesn't list rules\/30-extra\.md/],
   ["listed missing file is caught", (d) => rmSync(join(d, "rules/20-shop-customers.md")), false, /which doesn't exist/],
   ["placeholder is caught", (d) => appendFileSync(join(d, "rules/00-everyone.md"), "\n- {{Rule}}. Why: {{reason}}.\n"), false, /placeholder/],
+  ["AGENTS.md as the entry point is accepted", (d) => renameSync(join(d, "RULES.md"), join(d, "AGENTS.md")), true, /passed/],
   ["Korean reason marker is accepted", (d) => appendFileSync(join(d, "rules/00-everyone.md"), "\n- 반말을 쓰지 않아요. 이유: 손님이 불편해해요.\n"), true, /passed/],
 ];
 

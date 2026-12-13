@@ -53,3 +53,14 @@ jobs:
         run: |
           rclone copyto "$NAME" "gdrive:$FOLDER/$NAME"
           rclone lsl "gdrive:$FOLDER/$NAME"
+
+      - name: Refresh the read-only current copy
+        env:
+          RCLONE_CONFIG_GDRIVE_TYPE: drive
+          RCLONE_CONFIG_GDRIVE_SCOPE: drive.file
+          RCLONE_CONFIG_GDRIVE_TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+          FOLDER: ${{ vars.BACKUP_FOLDER || 'ai-rules-backup' }}
+        run: |
+          # latest/ mirrors the current files for tools that read the drive. Archives are never touched.
+          rm -f "$NAME"
+          rclone sync . "gdrive:$FOLDER/latest" --exclude ".git/**"

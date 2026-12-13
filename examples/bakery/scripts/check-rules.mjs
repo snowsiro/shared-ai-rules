@@ -62,13 +62,17 @@ for (const file of textFiles) {
 // 2. Unfilled placeholders and missing reasons, in rule files.
 const ruleFiles = walk(join(root, "rules")).filter((f) => f.endsWith(".md"));
 const reasonRe = new RegExp(`(${REASON_MARKERS.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\s*[:：]`, "i");
-for (const file of [join(root, "RULES.md"), ...ruleFiles]) {
+// The entry point is RULES.md, or AGENTS.md if the person chose that name.
+const entryName = ["RULES.md", "AGENTS.md"].find((n) => existsSync(join(root, n))) || "RULES.md";
+const rulesIndex = join(root, entryName);
+
+for (const file of [rulesIndex, ...ruleFiles]) {
   if (!existsSync(file)) continue;
   const lines = readFileSync(file, "utf8").split("\n");
   const isAgentFile = relative(root, file).startsWith(join("rules", "agents"));
   let bullet = null; // [startLine, text]
   const flush = () => {
-    if (bullet && !isAgentFile && file !== join(root, "RULES.md") && !reasonRe.test(bullet[1])) {
+    if (bullet && !isAgentFile && file !== rulesIndex && !reasonRe.test(bullet[1])) {
       report(file, bullet[0], `rule without a reason. Add "Why: …".`);
     }
     bullet = null;
@@ -82,10 +86,9 @@ for (const file of [join(root, "RULES.md"), ...ruleFiles]) {
   flush();
 }
 
-// 3. RULES.md lists every rule file, and every file it names exists.
-const rulesIndex = join(root, "RULES.md");
+// 3. The entry point lists every rule file, and every file it names exists.
 if (!existsSync(rulesIndex)) {
-  report(rulesIndex, 0, "missing. Every source needs RULES.md as its entry point.");
+  report(rulesIndex, 0, "missing. Every source needs RULES.md (or AGENTS.md) as its entry point.");
 } else {
   const index = readFileSync(rulesIndex, "utf8");
   for (const file of ruleFiles) {

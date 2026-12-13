@@ -37,7 +37,7 @@ Give that agent read access to the source repository only. It proposes changes l
 
 ## Web chat apps (project instructions, custom assistants)
 
-Most can't read a private repository. Two options; the person chooses:
+Most can't read a private repository. Three options; the person chooses:
 1. **Pasted copy (default).** Paste `rules/00-everyone.md` plus that assistant's own file into the
    app's instructions, with the first line `Rules version: <date of last CHANGELOG line>`. When the
    changelog gets a new line, re-paste. `templates/connect/chat-app-instructions.md` is the wrapper.
@@ -45,7 +45,12 @@ Most can't read a private repository. Two options; the person chooses:
    example as a public repository or page) and give the app the address. Making anything public waits
    for the person's "go".
 
-Either way, the instructions also say: new standing instructions are proposed back to the person in
+3. **The backup as a read-only copy.** If the app can read a cloud drive the backup goes to
+   (`references/backup.md`), point it at the `latest/` folder there, which always holds the current
+   files. It is never
+   edited there; changes still go to the source.
+
+Whichever is used, the instructions also say: new standing instructions are proposed back to the person in
 the change-request wording, not kept in the chat's memory.
 
 ## Chat rooms with several assistants

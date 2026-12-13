@@ -18,11 +18,17 @@ This [Agent Skill](https://agentskills.io) (Claude Code, Codex, Cursor, Gemini C
    `CLAUDE.md`, `AGENTS.md`, a web app's instructions, or a chat room's entry message. New assistants
    confirm `Rules read: <version>` before they speak.
 4. **One way to change a rule**: whoever is told something new proposes it as a change; a reviewer
-   checks it for conflicts, duplicates, secrets and missing reasons; only you approve.
+   (an assistant or a person) checks it for conflicts, duplicates, secrets and missing reasons; only
+   the approver you name approves. An approval passed on by another assistant doesn't count.
+   Anything that goes out under your name (posts, newsletters, messages) is shown as a draft first.
 5. **A backup elsewhere**: a dated copy to Google Drive after every change, one direction only, with a
    restore test.
 
 It doesn't depend on any one tool or chat service. A chat room is just one more door.
+
+If you run a service whose users keep instructions for their own assistants, it also lays out how to
+handle theirs: one source per user inside the service, saved only when they agree, and an optional
+one-way export to their own git or drive.
 
 ## Install
 
@@ -61,6 +67,7 @@ skills/shared-ai-rules/
   references/doors.md       how each kind of tool reads the source
   references/review.md      the change review checklist
   references/backup.md      backup rules, Google Drive setup, restore test
+  references/user-rules.md  your service's users' own rules
   templates/                RULES.md, rule files, changelog, doors, PR template,
                             check and backup workflows, sync script
 examples/bakery/            a filled-in source that passes the check

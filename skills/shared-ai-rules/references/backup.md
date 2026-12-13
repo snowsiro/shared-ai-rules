@@ -33,6 +33,10 @@ What the person does once, on their own computer (you explain, they do):
    into any chat.
 4. Optional: a variable (not secret) `BACKUP_FOLDER` with the folder name; default `ai-rules-backup`.
 
+Each run also refreshes `latest/` in the same folder: the current files, unpacked, for assistants
+that can read a drive but not the repository (`references/doors.md`). `latest/` is a view, not a
+backup: it is replaced every run. The dated archives are the backup and are never touched.
+
 Then run the workflow once by hand (Actions → backup → Run workflow) and check that the dated archive
 appears in Drive.
 

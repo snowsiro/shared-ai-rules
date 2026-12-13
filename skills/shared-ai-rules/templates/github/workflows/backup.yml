@@ -1,0 +1,66 @@
+name: backup
+
+# Copies a dated archive of the rules to Google Drive after every change to main and once a week.
+# One direction only; old archives are never overwritten or deleted.
+# Setup (the person does this once): see references/backup.md of the shared-ai-rules skill.
+#   secret   RCLONE_DRIVE_TOKEN  the {...} token printed by: rclone authorize "drive" --drive-scope drive.file
+#   variable BACKUP_FOLDER       optional, default ai-rules-backup
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the backup is set up
+        env:
+          TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret RCLONE_DRIVE_TOKEN is missing. See references/backup.md."
+            exit 1
+          fi
+
+      - name: Make the archive
+        run: |
+          NAME="rules-$(date -u +%Y-%m-%d-%H%M)-${GITHUB_SHA::7}.zip"
+          git archive --format=zip -o "$NAME" HEAD
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+
+      - name: Install rclone
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+
+      - name: Copy to Google Drive
+        env:
+          RCLONE_CONFIG_GDRIVE_TYPE: drive
+          RCLONE_CONFIG_GDRIVE_SCOPE: drive.file
+          RCLONE_CONFIG_GDRIVE_TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+          FOLDER: ${{ vars.BACKUP_FOLDER || 'ai-rules-backup' }}
+        run: |
+          rclone copyto "$NAME" "gdrive:$FOLDER/$NAME"
+          rclone lsl "gdrive:$FOLDER/$NAME"
+
+      - name: Refresh the read-only current copy
+        env:
+          RCLONE_CONFIG_GDRIVE_TYPE: drive
+          RCLONE_CONFIG_GDRIVE_SCOPE: drive.file
+          RCLONE_CONFIG_GDRIVE_TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+          FOLDER: ${{ vars.BACKUP_FOLDER || 'ai-rules-backup' }}
+        run: |
+          # latest/ mirrors the current files for tools that read the drive. Archives are never touched.
+          rm -f "$NAME"
+          rclone sync . "gdrive:$FOLDER/latest" --exclude ".git/**"

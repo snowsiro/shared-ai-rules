@@ -24,7 +24,9 @@ comment proposes the fixed wording so the approver can accept it in one step.
 7. **Old line rewritten.** If it replaces a rule, the old line is changed or removed, not left above
    the new one.
 8. **Changelog.** `CHANGELOG.md` has one new line: date, what changed, who asked, who approves.
-9. **Doors.** If the change affects pasted copies (web chat apps), the comment says "re-paste needed"
+9. **Send-without-draft lists.** A new line in an assistant's "Approved to send without a draft"
+   names what, where and the limits, and who approved it when. "Anything about X" is too wide.
+10. **Doors.** If the change affects pasted copies (web chat apps), the comment says "re-paste needed"
    and lists them.
 
 ## Result

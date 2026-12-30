@@ -1,0 +1,2 @@
+# Things check-rules would stop but that are public on purpose. One per line:
+# <exact text>  # why it is fine

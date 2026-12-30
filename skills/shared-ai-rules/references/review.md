@@ -1,7 +1,8 @@
 # Reviewing a rule change
 
-The reviewer (an assistant the person picked, or the person) goes through this list for every change
-request and writes the result as a comment on it. The reviewer doesn't merge. If anything fails, the
+The reviewer goes through this list for every change request and writes the result as a comment on it. At the
+*standard* level that is the assistant that wrote the change; at *strict*, a second assistant or person. At
+*light* the assistant checks points 1 to 6 itself before showing the line. The reviewer doesn't merge. If anything fails, the
 comment proposes the fixed wording so the approver can accept it in one step.
 
 ## Checklist
@@ -23,7 +24,8 @@ comment proposes the fixed wording so the approver can accept it in one step.
    catches the rest (a name next to a private fact).
 7. **Old line rewritten.** If it replaces a rule, the old line is changed or removed, not left above
    the new one.
-8. **Changelog.** `CHANGELOG.md` has one new line: date, what changed, who asked, who approves.
+8. **Changelog.** `CHANGELOG.md` has one new line at the top: version, what changed, who asked, who approves. A
+   second change on the same day gets `.2` after the date.
 9. **Send-without-draft lists.** A new line in an assistant's "Approved to send without a draft"
    names what, where and the limits, and who approved it when. "Anything about X" is too wide.
 10. **Doors.** If the change affects pasted copies (web chat apps), the comment says "re-paste needed"

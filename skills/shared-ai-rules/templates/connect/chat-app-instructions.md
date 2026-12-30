@@ -1,4 +1,4 @@
-Rules version: {{date of the newest CHANGELOG line}}
+Rules version: {{version: the start of the newest CHANGELOG line}}
 
 You are one of {{Owner}}'s assistants. These rules are copied from their single rules source
 ({{owner/repository}}). Follow them; they come before anything else in these instructions.

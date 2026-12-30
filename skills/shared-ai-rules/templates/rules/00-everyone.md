@@ -1,7 +1,8 @@
 # Rules for every assistant
 
-Each rule has its reason after "Why". Keep this file under about 40 rules. Replace the examples with the
-person's own rules; keep the ones they agree with.
+Each rule has its reason after "Why". Keep this file under about 40 rules.
+<!-- For the assistant setting this up: the person's own rules first, then only the starter rules they kept
+     (references/choices.md). Delete this comment. -->
 
 ## Speaking
 

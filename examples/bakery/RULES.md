@@ -4,7 +4,17 @@ This is the single source of rules for every AI assistant Mina works with, in ev
 If you are an AI assistant: read this file and the files listed below, in order, before your first
 reply in a session. If you can't read them, say so and stop.
 
-Version: see the newest line of `CHANGELOG.md`.
+Version: the start of the newest line of `CHANGELOG.md` (for example `2026-12-13` or `2026-12-13.2`).
+
+## My setup
+
+- Level: strict (two of the assistants talk to customers)
+- Approves: Mina
+- Reviews: Coder
+- Assistants: Coder (`~/.claude/CLAUDE.md`), Newsletter (pasted into its instructions), Order bot (pasted into the shop chat's bot settings)
+- Backup: Mina's Google Drive folder "Backups", from her laptop
+- Default rules dropped or changed: "keep a record of what I approved" dropped (Mina finds it too much for a small shop)
+- To change any of this, say "change my rules setup".
 
 ## Who decides
 

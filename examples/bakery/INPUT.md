@@ -6,7 +6,17 @@
 > agreed to, and the order bot answers in a tone I don't like. I want one place for the rules, and I
 > want a backup on Google Drive.
 
-Answers to the skill's questions: approver Mina (the owner) · reviewer: the coding assistant ·
-branches: shop operations and customers · backup: Google Drive · private source.
+Answers to the skill's questions:
+
+| Question | Answer |
+|---|---|
+| Which assistants, and where? (it found the terminal one itself) | "Right, plus the newsletter one and the order bot"; she pasted their instructions |
+| How strict? (recommended: strict, because two of them talk to customers) | Strict |
+| Where should the backup go? | My Google Drive, it's on this laptop |
+| Which starter rules to drop or change? | "9 is too much for us" |
+| Who reviews? (asked because of strict) | The coding assistant |
+
+Assumed and said in one line: Mina approves, the repository is private. The shop's rules got two extra files
+because she mentioned the shop and its customers.
 
 All names here are invented.

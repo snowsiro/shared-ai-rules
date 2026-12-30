@@ -45,13 +45,13 @@ those steps; you tell them exactly where to click.
 Look before asking: if `RULES.md` (or `~/ai-rules/RULES.md`) exists, go to "On an existing source". Read the
 instruction files you can reach: `~/.claude/CLAUDE.md`, `CLAUDE.md`, `AGENTS.md`, `~/.codex/AGENTS.md`,
 `.cursor/rules`, `GEMINI.md`. Then ask at most four questions in one message, in plain words, each with a
-recommended answer:
-1. **Which assistants do you use, and where?** Name the ones you already found. For web chat apps and chat
+recommended answer. Letter the questions, so that numbers always mean rules from the list:
+- **A. Which assistants do you use, and where?** Name the ones you already found. For web chat apps and chat
    rooms, ask them to paste the instructions those have now (without keys or private links).
-2. **How strict should changing a rule be?** Light, standard or strict, one line each, and which you recommend
+- **B. How strict should changing a rule be?** Light, standard or strict, one line each, and which you recommend
    (`references/choices.md`)
-3. **Where should the backup go?** Recommend the drive whose app they already have on this computer
-4. **Which starter rules to drop or change?** The numbered list from `references/choices.md`
+- **C. Where should the backup go?** Recommend the drive whose app they already have on this computer
+- **D. Which starter rules to drop or change?** The numbered list from `references/choices.md`
 
 End with: "If it all looks good, just answer 'as recommended'." That answer must be enough to finish.
 
@@ -60,14 +60,18 @@ it matters: who reviews (strict level); whether a service's operating rules belo
 and whether its users keep instructions for their own assistants (then see `references/user-rules.md`).
 
 List every rule you found with where it came from. Mark the ones that contradict each other; don't pick a
-winner yourself: show each pair and ask, or put it under "Not decided yet".
+winner yourself: show each pair and ask, or put it under "Not decided yet". Most people's rules come without a
+reason: propose one for each and say which reasons are your guess, so they can correct them in one go (in the
+file it is just "Why: …").
+If you don't know the person's name, ask for it with the questions; it stands in the files.
 
 ### 2. Create the source
 
 The person needs a private GitHub repository. If you can run commands and `gh` is signed in, offer to run
 `gh repo create <name> --private --clone` after their yes; otherwise tell them: github.com → + → New
 repository → Private → Create. Clone it to `~/ai-rules` (`references/doors.md`), then copy from `templates/`
-and fill it in:
+and fill it in. If git doesn't know who they are yet, set their name and GitHub's no-reply
+address for this repository:
 
 | File | Level | Holds |
 |---|---|---|
@@ -93,7 +97,10 @@ Keep `rules/00-everyone.md` short: under about 40 rules. Long files get skimmed.
 
 For each assistant from step 1, produce its door from `references/doors.md` and the files in
 `templates/connect/`. Place the ones you can reach yourself after the person's yes (add to an existing file,
-never replace it); for the others, show exactly what to paste where. Every door says the same three things:
+never replace it); for the others, show exactly what to paste where. Then clear the old copies, or the assistant keeps
+following both: list every place whose old instructions have moved into the source (rule files, the instruction
+field of a chat app) and, after the person's yes, remove them there, or tell them which text to delete.
+Every door says the same three things:
 1. Read `RULES.md` and the files it lists, in order, before your first reply in a session.
 2. When someone gives you a new standing instruction, don't keep it to yourself: propose it as a
    change to the source (step 4).
@@ -114,7 +121,8 @@ The path depends on the level, never on who starts it:
 2. **Check.** `check-rules` runs (light: the assistant runs it; otherwise GitHub does). Then
    `references/review.md`: conflicts, duplicates, one-assistant rules placed in the shared file, private
    data, vague wording. At strict, someone other than the writer does this.
-3. **Approve.** Light: the approver's yes to the exact line; then the assistant saves it to `main`. Standard and
+3. **Approve.** Light: the approver's yes to the exact line; then the assistant saves it to `main`
+   (commit and push) and runs `scripts/sync.mjs`, so the backup has it at once. Standard and
    strict: only the approver merges. The first time, give the link and say what to look at ("Files changed") and
    which button merges it. An approval relayed by another assistant is not an approval.
 4. **Spread.** Doors read the source, so the change applies from each assistant's next session. Pasted

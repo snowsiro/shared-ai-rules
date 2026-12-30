@@ -9,7 +9,9 @@ Assume the source is cloned on the person's computer at `~/ai-rules` (any path w
 everywhere). Clone it once with `gh repo clone <owner/repository> ~/ai-rules`: [GitHub's command-line
 tool](https://cli.github.com) signs in through the browser (`gh auth login`), which a private repository needs.
 Without it, `git clone https://github.com/<owner/repository> ~/ai-rules` works where git is already signed in.
-On Windows, `~` is `C:\Users\<name>`; write the full path in the doors if a tool doesn't understand `~`.
+On Windows, `~` is `C:\Users\<name>`, and not every shell there understands `~`. Write the full path into the doors,
+in quotes and with forward slashes, which works in PowerShell, cmd and Git Bash alike:
+`node "C:/Users/<name>/ai-rules/scripts/sync.mjs"`.
 
 **Test every door.** After placing it, start a new session in that tool and ask: "Which rules version did you
 read, and what is the first rule?" A wrong or missing answer means the door doesn't work, whatever the tool's
@@ -23,6 +25,7 @@ settings look like.
 | Codex CLI | `~/.codex/AGENTS.md` (all projects) or a project's `AGENTS.md` | `templates/connect/AGENTS.md` |
 | Cursor, all projects | Customize → Rules → User Rules | the text of `templates/connect/AGENTS.md` |
 | Cursor, one project | `.cursor/rules/shared-rules.mdc` | `templates/connect/cursor.mdc`. The file must end in `.mdc` and start with `alwaysApply: true`; a plain `.md` file there is ignored |
+| Claude desktop app, web and phone (chats) | Settings → Your Claude → Instructions, or a project's instructions | a pasted copy, see "Web chat apps". Only its coding sessions read `~/.claude/CLAUDE.md` |
 | Gemini CLI | `~/.gemini/GEMINI.md` or a project's `GEMINI.md` | the text of `templates/connect/AGENTS.md` |
 | Other tools that read a project file | that file | the text of `templates/connect/AGENTS.md` |
 
@@ -53,7 +56,13 @@ Give that agent read access to the source repository only. It proposes changes l
 Most can't read a private repository. Three options; the person chooses:
 1. **Pasted copy (default).** Paste `rules/00-everyone.md` plus that assistant's own file into the
    app's instructions, with the first line `Rules version: <start of the newest CHANGELOG line>`. When the
-   changelog gets a new line, re-paste. `templates/connect/chat-app-instructions.md` is the wrapper.
+   changelog has a new line about one of those files, re-paste; other lines don't matter to this app, so its
+   version may be older than the newest. `templates/connect/chat-app-instructions.md` is the wrapper.
+   - **Replace the old instructions**, don't paste below them: what's left there keeps counting.
+   - **Mind the length.** The field for all chats can be short (ChatGPT's custom instructions: reportedly
+     about 1,500 characters), and text over a limit gets cut or refused. Put the copy where there is room: a
+     ChatGPT project, a Gemini Gem, a Claude project. The person then writes in that project or Gem. Check that the last line arrived.
+   - Gemini's "Instructions for Gemini" expire after 18 months; note the date under "My setup" if you use them.
 2. **Public read-only copy.** Only if the rules contain nothing private: publish the files (for
    example as a public repository or page) and give the app the address. Making anything public waits
    for the person's "go".

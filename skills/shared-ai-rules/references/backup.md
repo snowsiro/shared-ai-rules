@@ -78,3 +78,4 @@ task, if they agree).
 2. In that folder run `node scripts/check-rules.mjs`. It must pass: every listed file is there.
 3. The newest `CHANGELOG.md` line matches the source's newest line.
 4. Write one line under "Restore tests" in `CHANGELOG.md`: `<date>: passed (archive <name>)`, or what failed.
+   Save it like any change and run `sync.mjs` once more, so the backup has this line too.
